@@ -1,21 +1,21 @@
-import keyboard
-import pyautogui
+import ctypes
 import io
-import threading
-import sys
-import os
+import itertools
 import json
 import logging
-import telebot
-import ctypes
-import keyring
-import itertools
-
-from PyQt5 import QtCore, QtWidgets, QtGui
+import os
+import sys
+import threading
 from datetime import datetime
-from keyring.errors import PasswordDeleteError
+
+import keyboard
+import keyring
+import pyautogui
+import telebot
 from google import genai
 from google.genai import types
+from keyring.errors import PasswordDeleteError
+from PyQt5 import QtCore, QtGui, QtWidgets
 
 PathMainDir = r"C:\MainDir"
 Answers = r"c:\MainDir\Answers.txt"
@@ -151,7 +151,7 @@ class Ui_MainWindow(object):
         self.MainLabel = QtWidgets.QLabel(self.centralwidget)
         self.MainLabel.setObjectName("MainLabel")
         self.MainLabel.setWordWrap(True)
-        self.MainLabel.setStyleSheet("background-color: #FFFFFF")
+        self.MainLabel.setStyleSheet("background-color: #FFFFFF") # you can change it to match your background color
         self.centralwidget.setStyleSheet("background-color: #FFFFFF")
         layout.addWidget(self.MainLabel)
 
@@ -162,12 +162,12 @@ class Bridge(QtCore.QObject):
     SetText = QtCore.pyqtSignal(str)
     CloseWin = QtCore.pyqtSignal()
 
-client = genai.Client(api_key=API_KEY)
+client = genai.Client(api_key=API_KEY) # init client for LLM
 logging.info(f"init client | API")
 
-app = QtWidgets.QApplication(sys.argv)
+app = QtWidgets.QApplication(sys.argv) # init engine GUI
 app.setQuitOnLastWindowClosed(False)
-MainWindow = QtWidgets.QMainWindow()
+MainWindow = QtWidgets.QMainWindow() # init main window
 ui = Ui_MainWindow()
 ui.setupUi(MainWindow)
 bridge = Bridge()
@@ -178,7 +178,7 @@ WatchEnabledSmall = True
 bigPressed = False
 WatchEnabledBig = True
 
-def SwitchModel():
+def SwitchModel(): # DEFAULT MODEL IT IS: DATA | MODEL: gemini-3.5-flash-lite, other gemini-3.1-flash-lite
     global CurrentModel
     CurrentModel = next(ModelCycle)
     with open(Setting, "r", encoding="utf-8") as SettingFile:
@@ -190,7 +190,7 @@ def SwitchModel():
         SettingFile.close()
     return CurrentModel
 
-def SwitchThinkLevel():
+def SwitchThinkLevel(): # DEFAULT LEVEL IT IS HIGH, OTHER: MEDIUM, LOW
     global CurrentLevel
     CurrentLevel = next(LevelsCycle)
     with open(Setting, "r", encoding="utf-8") as SettingFile:
@@ -202,7 +202,7 @@ def SwitchThinkLevel():
         SettingFile.close()
     return CurrentLevel
 
-def ShowAnswer():
+def ShowAnswer(): #SHOW SMALL WINDOW, inserts the answer and displays a window while pressed HOTKEYRS: OPEN_SMALL
     try:
         with open(Answers, "r", encoding="utf-8") as f:
             ui.MainLabel.setText(f.read())
@@ -213,7 +213,7 @@ def ShowAnswer():
     MainWindow.show()
     MainWindow.raise_()
 
-def ShowBigAnswer():
+def ShowBigAnswer(): #SHOW BIG WINDOW, inserts the answer and displays a window while pressed HOTKEYRS: OPEN_BIG
     try:
         with open(Answers, "r", encoding="utf-8") as f:
             text = f.read()
@@ -265,7 +265,6 @@ def CheangeWindow(Action: str, Size: str, NameInSettings: str, VarName: str):
             return
         else:
             globals()[VarName] -= 10
-    print(globals()[VarName])
 
     with open(Setting, "r", encoding="utf-8") as file:
         QtConfig = json.load(file)
@@ -292,7 +291,7 @@ configReq = types.GenerateContentConfig(
 )
 
 def Main():
-    while True:
+    while True: #FUNC WAIT A HOTKEYTS: SCREENSHOT, AND SEND RESOPONS TO LLM MODEL
         ScreenshotEvent.wait()
         ScreenshotEvent.clear()
         TimeStart = datetime.now()
@@ -311,8 +310,8 @@ def Main():
             with open(Answers, "w", encoding="utf-8") as file:
                 file.write(response.text)
                 file.close()
-            CheangeLang()
-            logging.info(f"func: Main | {response.text} WRITED TO {Answers} | model: {CurrentModel} | level: {CurrentLevel}")
+            CheangeLang() # changing the keyboard layout while replying
+            logging.info(f"func: Main | {response.text} WRITED TO {Answers} | model: {CurrentModel} | level: {CurrentLevel}") 
             logging.info(f"func: Main | start: {TimeStart}, end: {TimeEnd}, time REQ: {ReqTime}")
         except Exception as err:
             logging.error(f"func: Main | {CurrentModel}, {CurrentLevel}, {Prompt}| err:{err}")
