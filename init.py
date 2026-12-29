@@ -1,8 +1,8 @@
-import logging
 import json
-import keyring
-
+import logging
 from pathlib import Path
+
+import keyring
 
 PathMainDir = r"C:\MainDir"
 Answers = r"C:\MainDir\Answers.txt"
