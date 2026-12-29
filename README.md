@@ -129,7 +129,11 @@ MY_ID --- unique numeric identifier of your Telegram account, needed so that the
 >
 > Regarding security, the data is stored in the binary file itself, and later in the Windows Credential Manager under the name Helper; if you terminate the program correctly (via the corresponding CloseCmd function, default value "q+a"), all confidential data will be deleted.
 
-
+## installing dependencies
+main.py
+**pip install keyboard keyring pyautogui pyTelegramBotAPI google-genai PyQt5**
+init.py
+**pip install keyring**
 
 ## Compilation 
 
@@ -263,6 +267,12 @@ MY_ID --- унікальний числовий ідентифікатор ва�
 
 > [!TIP]
 > На рахунок безпеки, дані зберігаються в самому бінарному файлі, а пізніше в диспетчері облікових даних Windows (Windows Credential Manager), під назвою Helper, якщо завершити програму коректно (через відповідну функцію CloseCmd, значення за замовчуванням "q+a"), всі конфіденційні дані видаляться.
+
+## Встановлення залежностей
+main.py
+**pip install keyboard keyring pyautogui pyTelegramBotAPI google-genai PyQt5**
+init.py
+**pip install keyring**
 
 ## Компіляція 
 init - файл для створення всіх компонентів для роботи програми, після запуску виконується від секунди до декількох секунд.
